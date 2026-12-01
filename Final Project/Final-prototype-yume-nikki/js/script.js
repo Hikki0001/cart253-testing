@@ -25,7 +25,7 @@ let canvasSize = {
 let settings = {
     scale: 2,
     walkSpeed: 1,
-    playerW: 26, 
+    playerW: 26,
     playerH: 36,
     /**
      * for hitbox to be around his lower body so 
@@ -35,6 +35,20 @@ let settings = {
     witW: 16,
     hitH: 8
 };
+
+/**
+ * this will be the basic room
+ * the size of w and h are of the actual png's size
+ * later this will be changed (to remind myself)
+ * too hold multiple rooms (i.e array)
+ */
+let hub = {
+    w: 384,
+    h: 288,
+    image: undefined
+};
+
+
 
 
 
@@ -49,14 +63,32 @@ async function setup() {
      */
     textFont("system 8514")
 
-    
+    hub.image = await loadImage("assets/images/background.png");
 
 }
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * draws everything on the screen
 */
 function draw() {
 
+    drawHub();
+}
+
+/**
+ * This is for my debugging
+ * it's simply a return value for if the image exists and loaded
+ */
+function isloaded(img) {
+    return img !== null && img !== undefined && img.width > 1;
+}
+
+/**
+ * draw the hub background
+ */
+function drawHub() {
+    if (isloaded(hub.image)) {
+        image(hub.image, 0, 0)
+    }
 }
