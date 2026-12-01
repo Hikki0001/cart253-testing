@@ -367,6 +367,38 @@ function updateUdo() {
 
     Udo.x += dx;
     Udo.y += dy;
+
+    /**
+     * for udo's collisions
+     */
+    /**
+     * left or right movmenent
+     */
+    Udo.x += dx;
+    /**
+     * is udo in an obstacle?
+     */
+    if (hitsObstacle()) {
+        /**
+         * yes so dont move him (stays where udo was)
+         */
+        Udo.x -= dx;
+    }
+
+    /**
+     * same thing just for up and down
+     */
+    Udo.y += dy;
+    if (hitsObstacle()) {
+        Udo.y -= dy;
+    }
+
+    /**
+     * CONSTRAINS UDO TO THE ROOM!!!!!
+     * KEEP HIM THERE!!!!!
+     */
+    Udo.x = constrain(Udo.x, settings.hitH / 2, hub.w - settings.hitW / 2);
+    Udo.y = constrain(Udo.y, settings.hitH, hub.h);
 }
 
 /**
