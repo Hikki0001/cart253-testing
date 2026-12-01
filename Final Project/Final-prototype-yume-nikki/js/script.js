@@ -219,6 +219,48 @@ function isloaded(img) {
 }
 
 /**
+ * this will be Udo's hitbox which should be a mini rectangle
+ * around his legs 
+ */
+function getHitbox() {
+    return {
+        x: Udo.x - settings.hitW / 2,
+        y: Udo.y - settings.hitH,
+        w: settings.hitW,
+        h: settings.hitH
+    };
+}
+
+/**
+ * collision so two rectangles essentially checks that
+ * theres no gap on one side. if one line is false there a gap...
+ * this is the standard that I know but god is not just 
+ * the hardest thing to read ever.
+ */
+function overlaps(a, b) {
+    /**
+     * the overlap only happens if all 4 of these
+     * end up being true
+     */
+    /**
+     * a's left side is left of b's right side 
+     */
+    return a.x < b.x + b.w &&
+        /**
+         * a's right side is right of b's left side
+         */
+        a.x + a.w > b.x &&
+        /**
+         * a's top is above b's bottom
+         */
+        a.y < b.y + b.h &&
+        /**
+         * a's bottom is below b's top
+         */
+        a.y + a.h > b.y;
+}
+
+/**
  * WASD movemnet for the udo
  */
 function updateUdo() {
