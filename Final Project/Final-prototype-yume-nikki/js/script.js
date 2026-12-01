@@ -104,6 +104,39 @@ let animation = {
     timer: 0
 }
 
+/**
+ * the collisions of the doors
+ * and also the clocks
+ * it'll be an array because its all similar objects right
+ */
+let obstacles = [
+    /**
+     * black door and the clocks
+     */
+    { x: 62, y: 0, w: 120, h: 84 },
+    { x: 204, y: 0, w: 90, h: 84 },
+    { x: 180, y: 0, w: 24, h: 67 },
+    /**
+     * this is for the white door
+     */
+    { x: 180, y: 212, w: 24, h: 30 },
+    /**
+     * this is the chair
+     */
+    { x: 210, y: 232, w: 14, h: 20 },
+];
+
+/**
+ * another array for the doors 
+ * What I want is that when Udo comes close to a door
+ * the name appears ontop
+ * to like show which door hes looking at
+ */
+let doors = [
+    { x: 178, y: 73, w: 28, h: 12, label: "Amor Fati" },
+    { x: 178, y: 251, w: 28, h: 12, label: "Existentialism" }
+];
+
 let keysHeld = {};
 
 
@@ -173,6 +206,8 @@ function draw() {
     drawHub();
     drawUdo();
     pop();
+
+    drawDoorMessage();
 }
 
 /**
