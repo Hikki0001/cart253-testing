@@ -70,7 +70,11 @@ let Udo = {
     idle: {
         down: undefined,
         up: undefined
-    }
+    },
+    /**
+     * this is for making it so diagonal movement is the same speed
+     */
+    diagstop: 0.7071
 };
 
 /**
@@ -135,24 +139,18 @@ async function setup() {
         keysHeld = {};
     });
 
-
-
-
-
-
-
     hub.image = await loadImage("assets/images/background.png");
     /**
      * sprite sheets
      */
-    player.sheets.down = await loadImage("assets/images/fowardwalkcycle-Sheet.png");
-    player.sheets.up = await loadImage("assets/images/backwardswalkcycle-Sheet.png");
+    Udo.sheets.down = await loadImage("assets/images/fowardwalkcycle-Sheet.png");
+    Udosheets.up = await loadImage("assets/images/backwardswalkcycle-Sheet.png");
     /**
      * the standing Udo sprites 
      * should be shown when no key is held
      */
-    player.idle.down = await loadImage("assets/images/udosmaller.png");
-    player.idle.up = await loadImage("assets/images/Udobackwards.png");
+    Udo.idle.down = await loadImage("assets/images/udosmaller.png");
+    Udo.idle.up = await loadImage("assets/images/Udobackwards.png");
 }
 
 
@@ -217,15 +215,54 @@ function updateUdo() {
         dy += 1;
     }
 
+    /**
+     * the animetion should only need to know if 
+     * a key is being held like up or down
+     * will need to add this for sideways walking too
+     * just im a bit lazy on drawing that rn...
+     */
+    Udo.moving = dx !== 0 || dy !== 0;
+    if (dy > 0) {
+        Udo.dir = "down";
+    }
+    else if (dy < 0) {
+        Udo.dir = "up";
+    }
 
 
+    /**
+     * ALMOST FORGOT!!!!
+     * need this to stop diagonal movmenet from being faster
+     */
+    if (dx !== 0 && dy !== 0) {
+        dx *= Udo.diagstop;
+        dy *= Udo.diagstop;
+    }
 
-
-
+    dx *= settings.walkSpeed;
+    dy *= settings.walkSpeed;
 }
 
+/**
+ * the walkcyel and will make it so that when
+ * no key is pressed Udo goes into idle
+ */
+function updateAnimation() {
+    if (!Udo.moving) {
+        animation.current = 0;
+        animation.timer = 0;
+        return;
+    }
 
-
+    animation.timer++;
+    if (animation.timer >= animation.framesPerStep) {
+        /**
+         * loops the walk cycle by starting it back to 0 and counts up the sheet
+         */
+        animation.timer = 0;
+        animation.current = (animation.current + 1) % animation.frameCount;
+    }
+}
 
 /**
  * draw the hub background
@@ -242,4 +279,28 @@ function drawHub() {
 function drawUdo() {
     let x = round(Udo.x, - settings.playerW / 2);
     let y = round(Udo.y - settings.playerH);
+
+    let sheet = Udo.sheets[Udo.dir];
+    let idle = Udo.idle[Udo.dir];
+
+    if (!Udo.moving && isloaded(idle)) {
+        /**
+         * will be the basic sprite
+         */
+        image(idle, x, y, settings.playerW, settings.playerH);
+    }
+    /**
+     * if the walk sheet is loaded
+     */
+    else if (isloaded(sheet)) {
+        /**
+         * then draw it on the screen
+         */
+        image(sheet, x, y, settings.playerW, settings.playerH,
+            animation.current * animation.frameW, 0,
+            /**
+             * this is obviously how tall and wide it is
+             */
+            animation.frameW, animation.frameH);
+    }
 }
