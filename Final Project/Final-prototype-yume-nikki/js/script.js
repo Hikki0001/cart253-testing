@@ -234,8 +234,8 @@ function getHitbox() {
 /**
  * collision so two rectangles essentially checks that
  * theres no gap on one side. if one line is false there a gap...
- * this is the standard that I know but god is not just 
- * the hardest thing to read ever.
+ * this is the standard that I know(thank isadora edge youtube guy!)
+ * but god is not just the hardest thing to read ever.
  */
 function overlaps(a, b) {
     /**
@@ -258,6 +258,52 @@ function overlaps(a, b) {
          * a's bottom is below b's top
          */
         a.y + a.h > b.y;
+}
+
+/**
+ * to see if Udo is inside an obstacle
+ * i.e the chairs and clocks
+ */
+function hitsObstacle() {
+    let hitbox = getHitbox();
+    for (let i = 0; i < obstacles.length; i++) {
+        /**
+         * is Udo touching something
+         */
+        if (overlaps(hitbox, obstacles[i])) {
+            /**
+             * yes so then stop
+             */
+            return true;
+        }
+    }
+    /**
+     * checked everything and Udo touched nothing
+     */
+    return false;
+}
+
+/**
+ * for detect if Udo is touching the door or not
+ * the same as the obstacles which are the clocks and chair
+ */
+function getTouchedDoor() {
+    let hitbox = getHitbox();
+    for (let i = 0; i < doors.length; i++) {
+        /**
+         * is Udo touching a door?
+         */
+        if (overlaps(hitbox, doors[i])) {
+            /**
+             * yes so interact with door
+             */
+            return doors[i];
+        }
+    }
+    /** 
+     * Udo isn't so nothing then
+     */
+    return undefined;
 }
 
 /**
@@ -354,12 +400,14 @@ function drawHub() {
 }
 
 /**
- * 
+ * draws Udo 
  */
 function drawUdo() {
     let x = round(Udo.x - settings.playerW / 2);
     let y = round(Udo.y - settings.playerH);
-
+    /**
+     * for sprite sheet and idle sprite
+     */
     let sheet = Udo.sheets[Udo.dir];
     let idle = Udo.idle[Udo.dir];
 
