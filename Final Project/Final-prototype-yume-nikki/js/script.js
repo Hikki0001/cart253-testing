@@ -104,8 +104,7 @@ let animation = {
     timer: 0
 }
 
-
-
+let keysHeld = {};
 
 
 /**
@@ -113,6 +112,7 @@ let animation = {
 */
 async function setup() {
     createCanvas(canvasSize.w, canvasSize.h);
+    noSmooth();
     /**
      * using this font cuz its the best pixel font
      * the reason is it kind of looks like helvetica
@@ -123,11 +123,11 @@ async function setup() {
      * this will keep track of every key separetly 
      * essential enabling W and A together 
      */
-    winow.addEventListener("keydown", function (event) {
+    window.addEventListener("keydown", function (event) {
         keysHeld[event.code] = true;
     });
 
-    winow.addEventListener("keyup", function (event) {
+    window.addEventListener("keyup", function (event) {
         keysHeld[event.code] = false;
     });
 
@@ -144,7 +144,7 @@ async function setup() {
      * sprite sheets
      */
     Udo.sheets.down = await loadImage("assets/images/fowardwalkcycle-Sheet.png");
-    Udosheets.up = await loadImage("assets/images/backwardswalkcycle-Sheet.png");
+    Udo.sheets.up = await loadImage("assets/images/backwardswalkcycle-Sheet.png");
     /**
      * the standing Udo sprites 
      * should be shown when no key is held
@@ -241,6 +241,9 @@ function updateUdo() {
 
     dx *= settings.walkSpeed;
     dy *= settings.walkSpeed;
+
+    Udo.x += dx;
+    Udo.y += dy;
 }
 
 /**
@@ -277,7 +280,7 @@ function drawHub() {
  * 
  */
 function drawUdo() {
-    let x = round(Udo.x, - settings.playerW / 2);
+    let x = round(Udo.x - settings.playerW / 2);
     let y = round(Udo.y - settings.playerH);
 
     let sheet = Udo.sheets[Udo.dir];
@@ -303,4 +306,11 @@ function drawUdo() {
              */
             animation.frameW, animation.frameH);
     }
+}
+
+/**
+ *  for the key holding
+ */
+function isHeld(code) {
+    return keysHeld[code] === true;
 }
