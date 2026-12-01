@@ -48,6 +48,31 @@ let hub = {
     image: undefined
 };
 
+/**
+ * Udo's settings
+ */
+let Udo = {
+    x: 192,
+    y: 185,
+    /**
+     * so that it shows up first (like the down sprite)
+     */
+    dir: "down",
+    moving: false,
+    sheets: {
+        down: undefined,
+        up: undefined,
+    },
+    /**
+     * idle state so the standing sprites for each direction
+     * (havent dont left or right yet...)
+     */
+    idle: {
+        down: undefined,
+        up: undefined
+    }
+};
+
 
 
 
