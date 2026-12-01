@@ -115,6 +115,32 @@ async function setup() {
      */
     textFont("system 8514")
 
+    /**
+     * this will keep track of every key separetly 
+     * essential enabling W and A together 
+     */
+    winow.addEventListener("keydown", function (event) {
+        keysHeld[event.code] = true;
+    });
+
+    winow.addEventListener("keyup", function (event) {
+        keysHeld[event.code] = false;
+    });
+
+    /**
+     * For clicking away while holding a key
+     * it will make it forget so that u wont just be walking forever
+     */
+    window.addEventListener("blur", function () {
+        keysHeld = {};
+    });
+
+
+
+
+
+
+
     hub.image = await loadImage("assets/images/background.png");
     /**
      * sprite sheets
@@ -134,8 +160,21 @@ async function setup() {
  * draws everything on the screen
 */
 function draw() {
+    /** 
+     * this is for the keyboard i.e WASD
+     */
+    updateUdo();
+    updateAnimation();
 
+    /**
+     * this is for scaling so that it doubles for i.e 
+     * because its pixel art lol
+     */
+    push();
+    scale(settings.scale);
     drawHub();
+    drawUdo();
+    pop();
 }
 
 /**
@@ -147,10 +186,60 @@ function isloaded(img) {
 }
 
 /**
+ * WASD movemnet for the udo
+ */
+function updateUdo() {
+    let dx = 0;
+    let dy = 0;
+
+    /**
+     * going to the right so -1
+     */
+    if (isHeld("KeyA")) {
+        dx -= 1;
+    }
+    /**
+     * going to the left so +1
+     */
+    if (isHeld("KeyD")) {
+        dx += 1;
+    }
+    /**
+     * going up so -1
+     */
+    if (isHeld("KeyW")) {
+        dy -= 1;
+    }
+    /**
+     * going down so +1
+     */
+    if (isHeld("KeyS")) {
+        dy += 1;
+    }
+
+
+
+
+
+
+}
+
+
+
+
+/**
  * draw the hub background
  */
 function drawHub() {
     if (isloaded(hub.image)) {
         image(hub.image, 0, 0)
     }
+}
+
+/**
+ * 
+ */
+function drawUdo() {
+    let x = round(Udo.x, - settings.playerW / 2);
+    let y = round(Udo.y - settings.playerH);
 }
