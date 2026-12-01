@@ -137,6 +137,14 @@ let doors = [
     { x: 178, y: 251, w: 28, h: 12, label: "Existentialism" }
 ];
 
+
+let messages = {
+    fill: 255,
+    stroke: 0,
+    weight: 1,
+    size: 22
+}
+
 let keysHeld = {};
 
 
@@ -463,6 +471,25 @@ function drawUdo() {
              */
             animation.frameW, animation.frameH);
     }
+}
+
+/**
+ * the door will have titles that will appear at the top of the screen
+ */
+function drawDoorMessage() {
+    let door = getTouchedDoor();
+    if (door === undefined) {
+        return;
+    }
+
+    push();
+    fill(messages.fill);
+    stroke(messages.stroke);
+    strokeWeight(messages.weight);
+    textSize(messages.size);
+    textAlign(CENTER, TOP);
+    text("Door: " + door.label, canvasSize.w / 2, 12);
+    pop();
 }
 
 /**
