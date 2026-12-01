@@ -73,6 +73,33 @@ let Udo = {
     }
 };
 
+/**
+ * The walk cycle
+ */
+let animation = {
+    /**
+     * the size of the sheet
+     */
+    frameW: 26,
+    frameH: 36,
+    /**
+     * The frame count depending on the amount of sprites
+     * in the animation which is 4
+     */
+    frameCount: 4,
+    /**
+     * This is for deciding the speed of the frames
+     * I'm making it slow usually for rpgmaker its about 10
+     */
+    framesPerStep: 10,
+    /**
+     * once again like dir "down" in the udo variable
+     * this is showing the basic down sprite of udo
+     */
+    current: 0,
+    timer: 0
+}
+
 
 
 
@@ -89,7 +116,17 @@ async function setup() {
     textFont("system 8514")
 
     hub.image = await loadImage("assets/images/background.png");
-
+    /**
+     * sprite sheets
+     */
+    player.sheets.down = await loadImage("assets/images/fowardwalkcycle-Sheet.png");
+    player.sheets.up = await loadImage("assets/images/backwardswalkcycle-Sheet.png");
+    /**
+     * the standing Udo sprites 
+     * should be shown when no key is held
+     */
+    player.idle.down = await loadImage("assets/images/udosmaller.png");
+    player.idle.up = await loadImage("assets/images/Udobackwards.png");
 }
 
 
