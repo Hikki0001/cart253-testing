@@ -32,7 +32,7 @@ let settings = {
      * when he passes a door it's like hes ontop of it
      * w learning
      */
-    witW: 16,
+    hitW: 16,
     hitH: 8
 };
 
@@ -373,9 +373,6 @@ function updateUdo() {
     dx *= settings.walkSpeed;
     dy *= settings.walkSpeed;
 
-    Udo.x += dx;
-    Udo.y += dy;
-
     /**
      * for udo's collisions
      */
@@ -405,7 +402,7 @@ function updateUdo() {
      * CONSTRAINS UDO TO THE ROOM!!!!!
      * KEEP HIM THERE!!!!!
      */
-    Udo.x = constrain(Udo.x, settings.hitH / 2, hub.w - settings.hitW / 2);
+    Udo.x = constrain(Udo.x, settings.hitW / 2, hub.w - settings.hitW / 2);
     Udo.y = constrain(Udo.y, settings.hitH, hub.h);
 }
 
