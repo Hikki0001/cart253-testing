@@ -225,7 +225,13 @@ let dialogue = {
      */
     box: { x: 40, y: 410, w: 688, h: 130 },
     padding: 20,
-    textSize: 24
+    textSize: 24,
+    fill: {
+        g: 0,
+        b: 220
+    },
+    stroke: 255,
+    strokeWeight: 3
 };
 
 
@@ -946,5 +952,47 @@ function submitAnswer() {
 
 function getAnswerBoxWidth() {
     return dialogue.box.w;
+}
+
+/**
+ * draws the dialogue box on the screen
+ */
+function drawDialogueBox() {
+    let b = dialogue.box
+    let line = currentLine();
+    let shown = line.text.substring(0, floor(dialogue.charIndex));
+
+    push();
+    /** 
+     * the actual box
+     */
+    fill(0, 220);
+    stroke(dialogue.stroke);
+    strokeWeight(dialogue.strokeWeight);
+    rect(b.x, b.y, b.w, b.h);
+
+
+    /**
+     * the text 
+     */
+    noStroke();
+    fill(255);
+    textSize(dialogue.textSize);
+    textAlign(LEFT, TOP);
+    text(shown, b.x + dialogue.padding, b.y + dialogue.padding,
+        b.w - dialogue.padding * 2, b.h - dialogue.padding * 2);
+
+    /**
+     * this will be an arrow that will show when the line is completed
+     */
+    if (isLineFinished() && !dialogue.answering && floor(frameCount / 30) % 2 === 0) {
+        textAlign(RIGHT, BOTTOM);
+        text("v", b.x + b.w, - dialogue.padding, b.y + b.h - dialogue.padding / 2);
+    }
+    pop();
+
+    if (dialogue.answering) {
+        drawAnswerBox();
+    }
 }
 
