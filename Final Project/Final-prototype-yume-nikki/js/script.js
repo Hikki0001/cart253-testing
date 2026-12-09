@@ -173,6 +173,62 @@ let fade = {
     after: undefined
 };
 
+
+/**
+ * dialogue the lines will obviously be the lines that will be dislayed to the player
+ * the charindex will be for the typewritter effect dont we all love undertale...
+ */
+let dialogue = {
+    lines: [
+        { text: "..." },
+        { text: "You ask yourself where could you possibly be?" },
+        { text: "A voice then calls out to you" },
+        /**
+         * im setting up for when the player will be able to type 
+         * so ask true means that line will finish after the player finishes typing
+         * and theres no right or wrong answers (w existentialism)
+         */
+        { text: "Where are you?", ask: true },
+        { text: "Did you choose this to be your destination or was it something else?", ask: true },
+        { text: "Hmm. Very strange indeed. I'm very sorry you've ended up here..." },
+        { text: "Udo is your name correct? As you're already here... may I ask you a few questions?" },
+        { text: "Oh don't give me that face... it's all in good fun. let a god like myself ask a human some questions." },
+        { text: "Udo is your name correct? As you're already here... may I ask you a few questions?" },
+        { text: "Your kind is so obessed with absolute truths, so I want to see what you see Udo." },
+        { text: "Ah you agree. Splendid! Have you ever thought about your meaning in this world?", ask: true },
+        { text: "Very, very intresting, then what of it? what do you define as your meaning?", ask: true },
+        { text: "Did you make yourself, or... was it given to you?", ask: true },
+        { text: "... you must know this is... even as a god... out of my logic. So do you care that your life isn't permenant?", ask: true },
+        { text: "Final question... back to the concept of the meaning of life." },
+        { text: "Do you belive that life is a jigsaw puzzle or not?", ask: true },
+        { text: "... You've opened my eyes... I'm grateful we had this talk Udo. Even for a human... you have opened my eyes" },
+        { text: "Goodnight Udo... sleep well." },
+    ],
+    index: 0,
+    charIndex: 0,
+    /**
+     * this will be for the amount of lerters that appear for every frame
+     */
+    speed: 0.5,
+    active: false,
+    /**
+     * answering will vbe true when the player is currently typing
+     * asmwer is for what they've typed so far
+     * then answers will save your answers (this will be for later)
+     */
+    answering: false,
+    answer: "",
+    answers: [],
+    maxAnswerLength: 80,
+    /**
+     * this will draw the dialogue box
+     */
+    box: { x: 40, y: 410, w: 688, h: 130 },
+    padding: 20,
+    textSize: 24
+};
+
+
 let keysHeld = {};
 
 
