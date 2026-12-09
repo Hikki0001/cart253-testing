@@ -684,3 +684,92 @@ function drawDoorMessage() {
 function isHeld(code) {
     return keysHeld[code] === true;
 }
+
+/**
+ * will have this function so that I can setup the key functions and also make it so
+ * while your in the cutscene the keys will be ignored
+ */
+function keyPressed() {
+    /**
+     * for ignoring keys while fading
+     */
+    if (fade.mode !== "none") {
+        return;
+    }
+
+    /** 
+     * when typing the keys will be letters and not for movement
+    */
+    if (scene === "existentialism" && dialogue.answering) {
+        handleTyping();
+        /**
+         * stops scrolling in browser
+         */
+        return false;
+    }
+
+    let confirm = key === "e" || key === "E" || key === " " || key === "Enter";
+
+    /**
+     * for hub and entering next scene
+     */
+    if (scene === "hub") {
+        if (confirm && key !== " ") {
+            tryEnterDoor();
+        }
+    }
+    /**
+     * for the existentialism scene to advance the dialogue
+     */
+    else if (scene === "existentialism") {
+        if (confirm) {
+            /***
+             * this will be a function 
+             */
+            advanceDialogue();
+            /**
+             * stops scrolling in browser
+             */
+            return false;
+        }
+    }
+}
+
+/**
+ * this function will be for entering a new scene if udo is near the door
+ */
+function tryEnterDoor() {
+    let door = getTouchedDoor();
+    if (door === undefined || door.scene === undefined) {
+        return;
+    }
+    changeScene(door.scene);
+}
+
+/**
+ * this is for changing scenes during the fade so its seemless
+ */
+function changeScene(newScene) {
+    /**
+     * this is to forget any key that was pressed so udo isnt moving when the change happens
+     */
+    keysHeld = {};
+    Udo.moving = false;
+
+    startFadeOut(function () {
+        scene = newScene;
+        if (newScene === "existentialism") {
+            startDialogue();
+        }
+        fade.mode = "in";
+    });
+}
+
+/**
+ * this will start the fade and run callback once its all black
+ */
+function startFadeOut(callback) {
+    fade.mode = "out";
+    fade.after = callback;
+}
+
