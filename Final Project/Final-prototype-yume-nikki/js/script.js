@@ -869,3 +869,21 @@ function advanceDialogue() {
     goToNextLine();
 }
 
+/**
+ * the next line to advance
+ */
+function goToNextLine() {
+    dialogue.index++;
+    dialogue.charIndex = 0;
+
+    if (dialogue.index >= dialogue.lines.length) {
+        dialogue.active = false;
+        startFadeOut(function () {
+            /**
+             * stays black forever as its the ending
+             */
+            scene = "end";
+        });
+    }
+}
+
