@@ -887,3 +887,64 @@ function goToNextLine() {
     }
 }
 
+/**
+ * this for typing the answers in
+ */
+function handleTyping() {
+    if (key === "Enter") {
+        submitAnswer();
+    }
+    else if (key === "Backspace") {
+        deleteLetter();
+    }
+
+    /**
+     * key.length === 1 just means that its a real character
+     * so i dont have to say shift or arrow u get what i mean
+     */
+    else if (key.length === 1 && dialogue.answer.length < dialogue.maxAnswerLength) {
+        /**
+         * also stop the text if it wont fix in the dialogue box
+         */
+        push();
+        textSize(dialogue.textSize);
+        let tooWide = textWidth("> " + dialogue.answer + key + "_") > getAnswerBoxWidth() - dialogue.padding * 2;
+        pop();
+
+        if (!tooWide) {
+            dialogue.answer += key;
+        }
+    }
+}
+
+/**
+ * this is to delete letters
+ */
+function deleteLetter() {
+    dialogue.answer = dialogue.answer.substring(0, dialogue.answer.length - 1);
+}
+
+/**
+ * save what was typed and then move to the next line 
+ * also empty answers do not count
+ */
+function submitAnswer() {
+    let answer = dialogue.answer.trim();
+    if (answer === " ") {
+        return;
+    }
+
+    dialogue.answers.push({
+        question: currentLine().text,
+        answer: answer
+    });
+
+    dialogue.answering = false;
+    dialogue.answer = "";
+    goToNextLine();
+}
+
+function getAnswerBoxWidth() {
+    return dialogue.box.w;
+}
+
