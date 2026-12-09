@@ -37,6 +37,12 @@ let settings = {
 };
 
 /**
+ * the specific scene were seeing now
+ * im starting with hub because thats the first scene i want the player to be in
+ */
+let scene = "hub";
+
+/**
  * this will be the basic room
  * the size of w and h are of the actual png's size
  * later this will be changed (to remind myself)
@@ -47,6 +53,16 @@ let hub = {
     h: 288,
     image: undefined
 };
+
+/**
+ * this will be the cutscene room for the existentialism door
+ */
+let existRoom = {
+    w: 384,
+    h: 288,
+    image: undefined
+};
+
 
 /**
  * Udo's settings
@@ -131,10 +147,11 @@ let obstacles = [
  * What I want is that when Udo comes close to a door
  * the name appears ontop
  * to like show which door hes looking at
+ * the scene will be what scene it send u to because of the interaction with that specific door
  */
 let doors = [
     { x: 178, y: 73, w: 28, h: 12, label: "Amor Fati" },
-    { x: 178, y: 251, w: 28, h: 12, label: "Existentialism" }
+    { x: 178, y: 251, w: 28, h: 12, label: "Existentialism", scene: "existentialism" }
 ];
 
 
@@ -144,6 +161,17 @@ let messages = {
     weight: 1,
     size: 22
 }
+
+/**
+ * a cutscene fade
+ * was gonna draw one but... i got lazy so were gonna have to deal with a alpha change instead lol
+ */
+let fade = {
+    alpha: 0,
+    mode: "none",
+    speed: 4,
+    after: undefined
+};
 
 let keysHeld = {};
 
