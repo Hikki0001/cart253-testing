@@ -353,6 +353,38 @@ function drawHubScene() {
 }
 
 /**
+ * this is the cutscene room udo will not have any controls
+ * and the dialogue box will ask questions
+ */
+function drawExistentialismScene() {
+    background(0);
+
+    push();
+    /**
+     * add something here later if i decide to have a exist background
+     */
+
+    /**
+     * for Udo to stand in the middle 
+     */
+    if (isloaded(Udo.idle.down)) {
+        image(Udo.idle.down,
+            round(existRoom.w / 2 - settings.playerW / 2),
+            round(existRoom.h / 2 - settings.playerH),
+            settings.playerW, settings.playerH);
+    }
+    pop();
+
+    /**
+     * the will begin when the fade is done
+     */
+    if (fade.mode === "none" && dialogue.active) {
+        updateDialogue();
+        drawDialogueBox();
+    }
+}
+
+/**
  * This is for my debugging
  * it's simply a return value for if the image exists and loaded
  */
@@ -628,13 +660,21 @@ function drawDoorMessage() {
         return;
     }
 
+    /**
+     * press e to enter the other scene
+     */
+    let message = "Door: " + door.label;
+    if (door.scene !== undefined) {
+        message += " (press E)";
+    }
+
     push();
     fill(messages.fill);
     stroke(messages.stroke);
     strokeWeight(messages.weight);
     textSize(messages.size);
     textAlign(CENTER, TOP);
-    text("Door: " + door.label, canvasSize.w / 2, 12);
+    text(message, canvasSize.w / 2, 12);
     pop();
 }
 
