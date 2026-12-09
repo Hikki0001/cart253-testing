@@ -250,6 +250,14 @@ async function setup() {
      */
     window.addEventListener("keydown", function (event) {
         keysHeld[event.code] = true;
+
+        /**
+    * for backspace like to delete words if something is mispelled or you want to changed what you typed
+    */
+        if (event.code === "Backspace" && event.repeat &&
+            scene === "existentialism" && dialogue.answering) {
+            deleteLetter();
+        }
     });
 
     window.addEventListener("keyup", function (event) {
@@ -284,9 +292,46 @@ async function setup() {
 */
 function draw() {
     /** 
-     * this is for the keyboard i.e WASD
+     * depending on specific scenes
      */
-    updateUdo();
+    if (scene === "hub") {
+        drawHubScene();
+    }
+    else if (scene === "existentialism") {
+        drawExistentialismScene();
+    }
+    else {
+        /**
+         * this will be the ending scene
+         * will be black
+         */
+        background(0);
+    }
+
+    /**
+    * the fade will go ontiop of everything to show like fading in or out
+    */
+    updateFade();
+    drawFade();
+
+}
+
+
+/**
+ * this will be the new hub function and will have what was originally in the draw 
+ * because we want it to be exclusively for this scene
+ */
+function drawHubScene() {
+    /**
+     * this is for the keyboard i.e WASD
+     * but also we have to account for during the fades so that udo can't walk during them
+     */
+    if (fade.mode === "none") {
+        updateUdo();
+    }
+    else {
+        Udo.moving = false;
+    }
     updateAnimation();
 
     /**
@@ -299,7 +344,12 @@ function draw() {
     drawUdo();
     pop();
 
-    drawDoorMessage();
+    /**
+     * only shows the door names when we aren't in a fade
+     */
+    if (fade.mode === "none") {
+        drawDoorMessage();
+    }
 }
 
 /**
