@@ -996,3 +996,30 @@ function drawDialogueBox() {
     }
 }
 
+/**
+ * the input box that sits rigjt above the dialogue box 
+ */
+function drawAnswerBox() {
+    let b = dialogue.box;
+    let boxH = 56;
+    let boxY = b.y - boxH - 10;
+
+    push();
+    fill(0, 220);
+    stroke(dialogue.stroke);
+    strokeWeight(dialogue.strokeWeight);
+    rect(b.x, boxY, b.w, boxH);
+
+    noStroke();
+    fill(255);
+    textSize(dialogue.textSize);
+    textAlign(LEFT, CENTER);
+    /**
+     * this for the cursor so like to say u can type here
+     */
+    let cursor = floor(frameCount / 30) % 2 === 0 ? "_" : " ";
+    text("> " + dialogue.answer + cursor, b.x + dialogue.padding, boxY + boxH / 2);
+    pop();
+
+}
+
