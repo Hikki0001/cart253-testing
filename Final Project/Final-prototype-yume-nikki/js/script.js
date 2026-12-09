@@ -773,3 +773,51 @@ function startFadeOut(callback) {
     fade.after = callback;
 }
 
+function updateFade() {
+    if (fade.mode === "out") {
+        fade.alpha += fade.speed;
+        if (fade.alpha >= 255) {
+            fade.alpha = 255;
+            /**
+             * this is for protection
+             */
+            let callback = fade.after;
+            fade.after = undefined;
+            fade.mode = "none";
+            if (callback !== undefined) {
+                callback();
+            }
+        }
+    }
+}
+
+/**
+ * this draws the fade
+ */
+function drawFade() {
+    if (fade.alpha <= 0) {
+        return;
+    }
+    push();
+    noStroke();
+    fill(0, fade.alpha);
+    rect(0, 0, canvasSize.w, canvasSize.h);
+    pop();
+}
+
+/**
+ * this will reset the dialogue so itll start always from the first line
+ */
+function startDialogue() {
+    dialogue.index = 0;
+    dialogue.charIndex = 0;
+    dialogue.answering = false;
+    dialogue.answer = "";
+    dialogue.answers = [];
+    dialogue.active = true;
+}
+
+function currentLine() {
+    return dialogue.lines[dialogue.index];
+}
+
