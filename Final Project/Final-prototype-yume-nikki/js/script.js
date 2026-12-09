@@ -241,7 +241,7 @@ function getHitbox() {
 
 /**
  * collision so two rectangles essentially checks that
- * theres no gap on one side. if one line is false there a gap...
+ * theres no gap on any side. if one line is false there a gap...
  * this is the standard that I know(thank isadora edge youtube guy!)
  * but god is not just the hardest thing to read ever.
  */
@@ -411,18 +411,33 @@ function updateUdo() {
  * no key is pressed Udo goes into idle
  */
 function updateAnimation() {
+    /**
+     * this for reseting the counter because udo isnt moving
+     */
     if (!Udo.moving) {
         animation.current = 0;
         animation.timer = 0;
+        /**
+         * stop here so the code below doesn't run
+         */
         return;
     }
 
+    /** 
+     * this will count one game frame
+     */
     animation.timer++;
+
+    /**
+     *  has the counter reached framesPerStep(10)? SOOOO its saying to change the photo
+     */
     if (animation.timer >= animation.framesPerStep) {
-        /**
-         * loops the walk cycle by starting it back to 0 and counts up the sheet
-         */
         animation.timer = 0;
+        /**
+         * go to the next frame in the sheet. the % makes it loop
+         *  after the last frame (3) it goes back to 0
+         */
+
         animation.current = (animation.current + 1) % animation.frameCount;
     }
 }
