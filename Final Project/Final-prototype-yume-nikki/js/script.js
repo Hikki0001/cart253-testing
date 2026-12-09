@@ -821,3 +821,51 @@ function currentLine() {
     return dialogue.lines[dialogue.index];
 }
 
+/**
+ * dont we all love the typewritter effect
+ */
+function updateDialogue() {
+    if (dialogue.answering) {
+        return;
+    }
+    /**
+     * this will add a few letters every frame until its all shown
+     */
+    let line = currentLine();
+    if (dialogue.charIndex < line.text.length) {
+        dialogue.charIndex += dialogue.speed
+    }
+    /**
+     * if the line is a question instead it'll let the player answer
+     */
+    else if (line.ask === true) {
+        dialogue.answering = true;
+        dialogue.answer = "";
+    }
+}
+
+/**
+ * checks if the line is done
+ */
+function isLineFinished() {
+    return dialogue.charIndex >= currentLine().text.length;
+}
+
+/**
+ * for advancing the dialogue
+ * if the line is currently still drawing but then a button is pressed itll show the full line
+ * and if that appears and its pressed again advance to the next line
+ */
+function advanceDialogue() {
+    if (!dialogue.active || dialogue.answering) {
+        return;
+    }
+
+    if (!isLineFinished()) {
+        dialogue.charIndex = currentLine().text.length;
+        return;
+    }
+
+    goToNextLine();
+}
+
