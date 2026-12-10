@@ -146,7 +146,84 @@
 
 ## [Brainstorm File](./brainstorm.md)
 
+- that link contains the brainstorming process of how I came up with the idea of Udo Nikki
 
+## November 21st, 2026
+> **Started project**
+
+- On this day I drew multiple sprites for the background, and did a basic outline for collisions.
+My idea was to prepare these things before I wrote any code, as firstly I wanted to find not only a theme, but a more specific visual theme. 
+
+- This day also came with the creation of Udo, who is the main character of this final project. I came up with a whole story that hes just a normal salary man that got caught up in a godly world where they are testing humans determinations. 
+
+- Now why Udo, well because hes the most average guy ever... that was my idea, but enought of that. I started to plan genuine ideas for what my code and idea could look like and what i wanted to do. So I knew I had a yume nikki world inspired idea but I also in the back of my head wanted to do some sort of cutscene, but I just ended up trying to get the basics like, sprite sheets, collisions working first.
+
+## November 25th, 2026
+> **Took a break and went back to the drawing board**
+
+- I drew multiple sprites of Udo walking, and prepared the sprite sheets, I remembered how I did a similar walk cycle in a project I did in game maker studio it was actually following a tutorial. So I rewatched it and rememebered it all like it was yesterday.
+
+- I've made many mini rpg like projects ever since I was a kid so this stuff even if I felt it wasn't was natural. But after design a few sketchs of him I came up with a design and did my down and up sprite.
+
+- I won't lie doing the side profiles have always been a tremedous problem for me even in drawing... personally hate side profiles. 
+
+- This day wasn't a lot of work and was more about finishing the fundamental visuals and identity of this project as I know I have to present it... so I want to make it look very presentable. 
+
+## December 1, 2026
+> **Continued the project with new ideas**
+
+- Now with all the sprites all I had to do today was get started on the actual logic of the prototype.
+
+- I had a couple problems primarily with the backgrounds and sprites not loading that was its own ordeal, but I later debugged and found a lot of mini spelling mistakes...
+
+- I planned to have this prototype be multiple scenes so like an array that when interacted with would literally just send you to the next one, but as I started just doing basic AABB colisions, and the sprite animations... I realized I had a big goal for myself. The scope creep was definitly there.
+
+- So today I just literally finished most of work on sprite sheets and was super suprised that my idea from my game maker studio project worked. (I mean I shouldn't be just was funny I guess) I didn't want to use that code again so I made it a bit different but it all still works and Udo has personality!
+
+- something funny was also the fact that my classmates were making fun of the fact that he doesnt have side walk animations, so they called whenever he moved to the sides the Udo shuffle.
+
+- Today other than the sprite sheets, I really locked in on the basic colisions as dude I rememeber this old video. It was from the youtuber thats currently working on a game called isadora's edge, and he made like a youtube reel on 2d colisions and at the time I saw it which was like maybe a year ago I was smart enough to save it, as I was like "it'll come in handy one day to just have this here." Like i've done colisions before just to have the code right there was fantastic. 
+
+- But yeah today was fun a lot of my old knowledge coming in handy, but I think with the scope I'm gonna have to change my idea and maybe do a cutscene... I have an idea for existentialism, but overall I know I'll figure out something.
+
+## December 2nd, 2026
+**Finished a presentable version**
+
+- Today was a debugging type of day. I didn't work on Udo Nikki too much as I had to work on stuff for my 214 course... BUT I did add it to the github page after I checked everything worked. 
+
+- I have to double check a lot because for some reason my mac takes forever to get the actual links up for the prototypes so even if theres an error I have to wait an eternity to see if i fixed it or not. 
+
+- Overall though it works and is looking how I want it to I honestly can't wait to tell the class about sprite sheets... not the most advanced topic, but i'm proud of it.
+
+## December 4th, 2026 
+**Post Presentation Thoughts**
+
+- The presentation went well, and i'm also inspired by my peers, but after consideration of my previous ideas. I do think it'll be better to make it a cutscene for one of the doors as it still shows off my skills and it's not too much work where I'll want to rip out my bloody hair.
+
+- Overall though all my classmates had such cool projects, and gave me motivation to work on it more. So for now going foward I'm going to make a cutscene where you can answer ambigious answers to existential questions. I think that will overall give the theme I'm still trying to convey. So hopefully it turns out well.
+
+- I can't do much today except for brainstorm, as my week is packed with work for 211's final project but I'll be thinking of you Udo lol!
+
+## December 9th, 2026
+> **Final prototype done and the semester aswell**
+
+- I'm gonna start off with saying... today was a day lol. I'm very proud with how Udo Nikki turned out, even If the first Idea wasn't brought to fruition, I'm still happy with the result, as the cutscene was super cool and something I've been wanting to figure for a long time. 
+
+- I always knew how do to it, just never really tried it. I guess you can watch so many tutorials to the point where I just started to understand it. I built muscles memory I guess I didn't know I had... is the best way I can I put it. 
+
+- But for the typewriter effect and everything else it was super cool figure out how to do that again I love google and the p5 website. But It overall looks really good, I will say I did take a lot of inspiration from undertale, and as I'm writing this I'm thinking I might add a bit more to it, as I do have a whole day to work on it, but for now I'll sit on the thought. 
+
+-I've made a few of my friends, and mother test it out and they all found it interesting. I cared more about the experience of the cutscene when I was planning it cuz I didn't want it to feel too quizzy. So I decided to make it a bit fun, I guess thats a way of putting it.
+
+- Overall it's supposed to be a conversation between a godly individual and Udo the normal man having a conversation about the meaning of life in a very existential way with the player acting as Udo answering the questions how ever they feel. 
+
+- The debugging was hell for this prototype I did forget to add a whole fade in for my fade... but we don't talk about that. I spent to long looking at a black screen "like why is nothing happen!?"
+
+- Overall I'm really happy how Udo Nikki turned out, and I really enjoyed this class. It was always my favorite class to come to. I will say it forced me to push myself a bit and try things I've known but always been a bit scared to try as I wanted to impress my classmates.
+
+- Not to mention this class because of its social aspects made me meet people that are now helping me with my own personal projects and I'm very thankful to have made friends because of this class. Once again this class was super fun, and I enjoyed my time in 253 very much.
+
+- Hopefully You teach me again, and I can't wait for more of what Computational Arts has to offer!
 
 
 
