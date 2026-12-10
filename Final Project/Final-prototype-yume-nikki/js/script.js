@@ -193,15 +193,14 @@ let dialogue = {
         { text: "Hmm. Very strange indeed. I'm very sorry you've ended up here..." },
         { text: "Udo is your name correct? As you're already here... may I ask you a few questions?" },
         { text: "Oh don't give me that face... it's all in good fun. let a god like myself ask a human some questions." },
-        { text: "Udo is your name correct? As you're already here... may I ask you a few questions?" },
         { text: "Your kind is so obessed with absolute truths, so I want to see what you see Udo." },
         { text: "Ah you agree. Splendid! Have you ever thought about your meaning in this world?", ask: true },
         { text: "Very, very intresting, then what of it? what do you define as your meaning?", ask: true },
-        { text: "Did you make yourself, or... was it given to you?", ask: true },
-        { text: "... you must know this is... even as a god... out of my logic. So do you care that your life isn't permenant?", ask: true },
+        { text: "Did you make that meaning yourself? Or... was it given to you?", ask: true },
+        { text: "... you must know. This is... even as a god... out of my logic. So do you care that your life isn't permenant?", ask: true },
         { text: "Final question... back to the concept of the meaning of life." },
         { text: "Do you belive that life is a jigsaw puzzle or not?", ask: true },
-        { text: "... You've opened my eyes... I'm grateful we had this talk Udo. Even for a human... you have opened my eyes" },
+        { text: "... You've opened my eyes... I'm grateful we had this talk Udo. Even for a human... you've given me a new persecptive." },
         { text: "Goodnight Udo... sleep well." },
     ],
     index: 0,
@@ -366,6 +365,7 @@ function drawExistentialismScene() {
     background(0);
 
     push();
+    scale(settings.scale);
     /**
      * add something here later if i decide to have a exist background
      */
@@ -795,6 +795,13 @@ function updateFade() {
             }
         }
     }
+    else if (fade.mode === "in") {
+        fade.alpha -= fade.speed;
+        if (fade.alpha <= 0) {
+            fade.alpha = 0;
+            fade.mode = "none"
+        }
+    }
 }
 
 /**
@@ -936,7 +943,7 @@ function deleteLetter() {
  */
 function submitAnswer() {
     let answer = dialogue.answer.trim();
-    if (answer === " ") {
+    if (answer === "") {
         return;
     }
 
@@ -987,7 +994,7 @@ function drawDialogueBox() {
      */
     if (isLineFinished() && !dialogue.answering && floor(frameCount / 30) % 2 === 0) {
         textAlign(RIGHT, BOTTOM);
-        text("v", b.x + b.w, - dialogue.padding, b.y + b.h - dialogue.padding / 2);
+        text("v", b.x + b.w - dialogue.padding, b.y + b.h - dialogue.padding / 2);
     }
     pop();
 
