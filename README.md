@@ -168,7 +168,9 @@ This is a website that is designed to show the progess of learning javascript, p
 
 ---------
 
-# [Final Project](./journal.md)
+# Final Project
+
+## [Final Project Journal](./journal.md)
 
 > [UdoNikki](https://hikki0001.github.io/cart253-testing//Final%20Project/Final-prototype-yume-nikki/)
 
